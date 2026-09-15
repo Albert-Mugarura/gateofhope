@@ -354,12 +354,44 @@
             padding: 30px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
+            overflow-x: auto;
         }
         .chart-card h3 {
             font-size: 1.1rem;
             font-weight: 600;
             margin-bottom: 20px;
             color: var(--text);
+        }
+
+        /* BACK TO TOP */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(232,133,12,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(232,133,12,0.5);
         }
 
         /* PROGRESS BARS */
@@ -576,8 +608,11 @@
             .hero-stats { gap: 24px; }
             .hero-stat .number { font-size: 1.6rem; }
             .charts-row { grid-template-columns: 1fr; }
+            .chart-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+            .chart-card canvas { min-width: 600px; }
             .members-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
             .individual-trackers { grid-template-columns: 1fr; }
+            .back-to-top { bottom: 20px; right: 20px; width: 42px; height: 42px; }
             section { padding: 60px 16px; }
         }
 
@@ -1134,6 +1169,11 @@
         </div>
     </section>
 
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
     <!-- MEMBER MODAL -->
     <div class="modal-overlay" id="memberModal">
         <div class="modal">
@@ -1588,6 +1628,16 @@
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') closeModal();
+        });
+
+        // BACK TO TOP BUTTON
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
         });
     </script>
 </body>
