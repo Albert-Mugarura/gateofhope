@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gate Of Hope - Savings Group</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #E8850C;
+            --primary-light: #F5A623;
+            --primary-dark: #C76F00;
+            --gold: #FFD700;
+            --gold-light: #FFF3B0;
+            --bg: #FFF8F0;
+            --bg-card: #FFFFFF;
+            --text: #2D2D2D;
+            --text-light: #666;
+            --success: #27AE60;
+            --danger: #E74C3C;
+            --warning: #F39C12;
+            --border: #F0E0CE;
+            --shadow: 0 4px 20px rgba(232, 133, 12, 0.12);
+            --shadow-hover: 0 8px 30px rgba(232, 133, 12, 0.2);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        .nav-logo span { font-size: 1.5rem; }
+        .nav-links { display: flex; gap: 8px; list-style: none; flex-wrap: wrap; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--primary);
+            color: white;
+        }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('background.jpeg') center/cover no-repeat;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 120px;
+            background: linear-gradient(transparent, var(--bg));
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            text-shadow: 0 1px 10px rgba(0,0,0,0.2);
+        }
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero-stat .label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(232,133,12,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .section-header .accent { color: var(--primary); }
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+        .about-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .about-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .about-card .icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .about-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        .about-card p, .about-card ul {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        .about-card ul { list-style: none; padding: 0; }
+        .about-card ul li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .about-card ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .member-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .member-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .member-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, var(--gold-light), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border: 3px solid var(--gold);
+            overflow: hidden;
+        }
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .member-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .member-card .role {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .member-card .paid {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        .member-card .paid strong { color: var(--success); }
+        .member-card .debt {
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+        .member-card .debt strong { color: var(--danger); }
+
+        .dashboard-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .stat-card .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-card .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .stat-card.green .stat-value { color: var(--success); }
+        .stat-card.red .stat-value { color: var(--danger); }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .chart-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        /* PROGRESS BARS */
+        .progress-section {
+            margin-top: 40px;
+        }
+        .progress-section h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .progress-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .progress-item .prog-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .progress-item .prog-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .progress-item .prog-percent {
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        .progress-item .prog-bar {
+            width: 100%;
+            height: 12px;
+            background: #F0F0F0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-item .prog-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+        .progress-item .prog-detail {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+        .prog-excellent .prog-percent { color: #2E7D32; }
+        .prog-excellent .prog-fill { background: linear-gradient(90deg, #43A047, #66BB6A); }
+        .prog-good .prog-percent { color: #1565C0; }
+        .prog-good .prog-fill { background: linear-gradient(90deg, #1E88E5, #42A5F5); }
+        .prog-warn .prog-percent { color: #E65100; }
+        .prog-warn .prog-fill { background: linear-gradient(90deg, #FB8C00, #FFA726); }
+        .prog-danger .prog-percent { color: #C62828; }
+        .prog-danger .prog-fill { background: linear-gradient(90deg, #E53935, #EF5350); }
+
+        .table-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+        }
+        .table-wrapper h3 {
+            padding: 24px 28px 16px;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        tr { border-bottom: 1px solid var(--border); }
+        tr:hover { background: rgba(232,133,12,0.04); }
+        .status-paid { color: var(--success); font-weight: 600; }
+        .status-debt { color: var(--danger); font-weight: 600; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .project-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+        }
+        .project-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--gold-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+        .project-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .project-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .motivation-box {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-radius: var(--radius);
+            padding: 50px 40px;
+            text-align: center;
+            border: 1px solid rgba(232,133,12,0.2);
+        }
+        .motivation-box h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .motivation-box p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 12px;
+        }
+        .timeline {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .timeline-item {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px 24px;
+            min-width: 180px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .timeline-item .year {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .timeline-item .amount {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .timeline-item .note {
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 24px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+        footer strong { color: var(--primary); }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0; right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 16px;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+                border-radius: 0 0 16px 16px;
+            }
+            .nav-links.open { display: flex; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { gap: 24px; }
+            .hero-stat .number { font-size: 1.6rem; }
+            .charts-row { grid-template-columns: 1fr; }
+            .members-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .individual-trackers { grid-template-columns: 1fr; }
+            section { padding: 60px 16px; }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MONTHLY TRACKER */
+        .month-tracker-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 28px;
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+        .month-tracker-wrapper h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .month-tracker-wrapper .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+        .month-grid {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+        .month-grid th, .month-grid td {
+            padding: 10px 8px;
+            text-align: center;
+            font-size: 0.75rem;
+            border: 1px solid var(--border);
+        }
+        .month-grid th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+        }
+        .month-grid th.name-col {
+            text-align: left;
+            padding-left: 14px;
+            min-width: 150px;
+            background: var(--primary-dark);
+        }
+        .month-grid td.name-cell {
+            text-align: left;
+            padding-left: 14px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            background: #FAFAFA;
+        }
+        .month-grid td.paid {
+            background: #E8F5E9;
+            color: #2E7D32;
+            font-weight: 700;
+        }
+        .month-grid td.unpaid {
+            background: #FFEBEE;
+            color: #C62828;
+            font-weight: 600;
+            font-size: 0.7rem;
+        }
+        .month-grid td.future {
+            background: #F5F5F5;
+            color: #BDBDBD;
+        }
+        .month-grid td.summary-cell {
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .month-grid td.summary-paid {
+            background: #C8E6C9;
+            color: #2E7D32;
+        }
+        .month-grid td.summary-debt {
+            background: #FFCDD2;
+            color: #C62828;
+        }
+        .month-grid tr:hover td {
+            filter: brightness(0.97);
+        }
+        .month-grid tr.year-separator td {
+            border-top: 3px solid var(--primary);
+        }
+
+        /* INDIVIDUAL MEMBER TRACKER */
+        .individual-trackers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .individual-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            padding: 24px;
+        }
+        .individual-card .member-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .individual-card .member-head .mini-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-light), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border: 2px solid var(--gold);
+            flex-shrink: 0;
+        }
+        .individual-card .member-head .info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1px;
+        }
+        .individual-card .member-head .info .role {
+            font-size: 0.75rem;
+            color: var(--primary);
+        }
+        .individual-card .month-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+            font-size: 0.78rem;
+        }
+        .individual-card .month-label {
+            width: 72px;
+            flex-shrink: 0;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        .individual-card .month-status {
+            flex: 1;
+            padding: 4px 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.75rem;
+        }
+        .individual-card .month-status.paid {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        .individual-card .month-status.unpaid {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        .individual-card .member-summary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 2px solid var(--border);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .legend {
+            display: flex;
+            gap: 20px;
+            margin-top: 16px;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+        }
+        .legend-dot.green { background: #E8F5E9; border: 1px solid #A5D6A7; }
+        .legend-dot.red { background: #FFEBEE; border: 1px solid #EF9A9A; }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            max-width: 520px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: var(--border);
+            color: var(--text);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            z-index: 1;
+        }
+        .modal-close:hover { background: var(--danger); color: white; }
+        .modal-header {
+            text-align: center;
+            padding: 30px 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, var(--gold-light), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            border: 3px solid var(--gold);
+            overflow: hidden;
+        }
+        .modal-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-header h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+        .modal-header .modal-role { font-size: 0.85rem; color: var(--primary); font-weight: 500; }
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-stat { text-align: center; }
+        .modal-stat .val { font-size: 1.1rem; font-weight: 800; }
+        .modal-stat .lbl { font-size: 0.7rem; color: var(--text-light); }
+        .modal-stat.green .val { color: var(--success); }
+        .modal-stat.red .val { color: var(--danger); }
+        .modal-stat.orange .val { color: var(--primary); }
+        .modal-progress {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .modal-progress .prog-bar {
+            width: 100%;
+            height: 14px;
+            background: #F0F0F0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .modal-progress .prog-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--gold));
+            transition: width 0.8s ease-out;
+        }
+        .modal-progress .prog-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .modal-months {
+            padding: 16px 24px 24px;
+        }
+        .modal-months h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .modal-month-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .modal-month-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .modal-month-item.paid {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        .modal-month-item.unpaid {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        .modal-month-item i { font-size: 0.7rem; }
+
+        .clickable { cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <i class="fa-solid fa-hand-hope" style="color: var(--primary);"></i> Gate Of Hope
+            </div>
+            <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#members">Members</a></li>
+                <li><a href="#savings">Savings</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-thumbtack"></i> Est. December 2024</div>
+            <h1>Gate Of Hope</h1>
+            <p>A family savings group of 15 cousins united by friendship, trust, and the dream of building a brighter future together.</p>
+            <a href="#savings" class="btn-primary">View Savings Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="number">15</div>
+                    <div class="label">Members</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">5,000</div>
+                    <div class="label">UGX / Month</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">22</div>
+                    <div class="label">Months Active</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-header fade-up">
+            <h2>Our <span class="accent">Purpose</span></h2>
+            <p>We are more than a savings group — we are family building wealth and memories together.</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card fade-up">
+                <div class="icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                <h3>Our Vision</h3>
+                <p>To start a strong and growing SACCO that helps us save money and accomplish bigger projects in the future.</p>
+            </div>
+            <div class="about-card fade-up">
+                <div class="icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>Our Mission</h3>
+                <p>To build friendship and unity by having gatherings and fun events, with support from the SACCO funds.</p>
+            </div>
+            <div class="about-card fade-up">
+                <div class="icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                <h3>How It Works</h3>
+                <ul>
+                    <li>Each member saves <strong>5,000 UGX</strong> per month</li>
+                    <li>Funds are tracked and reported transparently</li>
+                    <li>Savings grow into a pool for bigger projects</li>
+                    <li>Regular meetings to review progress</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="members">
+        <div class="section-header fade-up">
+            <h2>Our <span class="accent">Members</span></h2>
+            <p>15 strong, united by blood and the vision of a prosperous future.</p>
+        </div>
+        <div class="members-grid" id="membersGrid"></div>
+    </section>
+
+    <section id="savings">
+        <div class="section-header fade-up">
+            <h2>Savings <span class="accent">Dashboard</span></h2>
+            <p>Transparent tracking of every member's contributions as of September 2026.</p>
+        </div>
+
+        <div class="dashboard-top fade-up" id="statCards"></div>
+
+        <div class="charts-row fade-up">
+            <div class="chart-card">
+                <h3><i class="fa-solid fa-chart-column"></i> Contributions Per Member (Best → Lowest)</h3>
+                <canvas id="barChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3><i class="fa-solid fa-chart-pie"></i> Overall Collection Status</h3>
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card fade-up" style="margin-bottom:40px">
+            <h3><i class="fa-solid fa-trophy"></i> Member Performance Ranking</h3>
+            <canvas id="horizontalBarChart"></canvas>
+        </div>
+
+        <div class="progress-section fade-up">
+            <h3><i class="fa-solid fa-chart-line"></i> Individual Progress (Who's Doing Well?)</h3>
+            <div class="progress-list" id="progressList"></div>
+        </div>
+
+        <div class="table-wrapper fade-up">
+            <h3><i class="fa-solid fa-file-invoice"></i> Full Payment Records</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Member</th>
+                        <th>Role</th>
+                        <th>Expected (UGX)</th>
+                        <th>Paid (UGX)</th>
+                        <th>Arrears (UGX)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTable"></tbody>
+            </table>
+        </div>
+
+        <div class="month-tracker-wrapper fade-up" id="monthTracker">
+            <h3><i class="fa-solid fa-calendar-days"></i> Month-by-Month Tracker (All Members)</h3>
+            <p class="subtitle">Each member can see exactly which months they paid and which months they missed</p>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-dot green"></div> <i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> = Paid (5,000 UGX)</div>
+                <div class="legend-item"><div class="legend-dot red"></div> <i class="fa-solid fa-circle-xmark" style="color:#C62828;"></i> = Not yet paid</div>
+            </div>
+            <br>
+            <table class="month-grid" id="monthGrid"></table>
+        </div>
+
+        <div class="individual-trackers fade-up" id="individualTrackers"></div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header fade-up">
+            <h2>Future <span class="accent">Projects</span></h2>
+            <p>What we can achieve as our savings grow bigger and stronger.</p>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                <h3>Land & Property Investment</h3>
+                <p>Purchase land together as a group and develop rental properties or residential homes for members.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-store"></i></div>
+                <h3>Start a Business</h3>
+                <p>Launch a shared business venture — a shop, mobile money center, or agricultural enterprise.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>Education Fund</h3>
+                <p>Support members' children with school fees, scholarships, and educational materials.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-tractor"></i></div>
+                <h3>Agricultural Projects</h3>
+                <p>Invest in farming — poultry, fish farming, crop cultivation for food and income.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                <h3>Family Gatherings</h3>
+                <p>Organize regular reunions, celebrations, and fun events to strengthen family bonds.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-car"></i></div>
+                <h3>Transport & Logistics</h3>
+                <p>Acquire a vehicle for group activities, transport business, or logistics services.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                <h3>Health & Emergency Fund</h3>
+                <p>Provide medical support for members and their families during emergencies.</p>
+            </div>
+            <div class="project-card fade-up">
+                <div class="project-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <h3>Digital SACCO Platform</h3>
+                <p>Build a proper digital platform for managing savings, loans, and member accounts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="motivation-box fade-up">
+            <h2><i class="fa-solid fa-rocket"></i> Keep Pushing, Gate Of Hope!</h2>
+            <p>If every member keeps saving faithfully, imagine where we'll be:</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">End of 2026</div>
+                    <div class="amount">1,750,000</div>
+                    <div class="note">14 × 5,000 × 25 months</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">End of 2027</div>
+                    <div class="amount">2,625,000</div>
+                    <div class="note">14 × 5,000 × 37 months</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">End of 2028</div>
+                    <div class="amount">3,465,000</div>
+                    <div class="note">14 × 5,000 × 49 months</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">End of 2030</div>
+                    <div class="amount">5,110,000</div>
+                    <div class="note">14 × 5,000 × 73 months</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBER MODAL -->
+    <div class="modal-overlay" id="memberModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header" id="modalHeader"></div>
+            <div class="modal-stats" id="modalStats"></div>
+            <div class="modal-progress" id="modalProgress"></div>
+            <div class="modal-months" id="modalMonths"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fa-solid fa-heart" style="color: var(--primary);"></i> <strong>Gate Of Hope</strong> — Est. December 2024 | Built with unity, saved with purpose.</p>
+    </footer>
+
+    <script>
+        const members = [
+            { name: "Orimwesigwa Cyson", role: "Chairperson", arrears2025: 15000, arrears2026: 45000 },
+            { name: "Mugarura Albert", role: "Treasurer", arrears2025: 0, arrears2026: 45000 },
+            { name: "Kihembo Patience", role: "General Secretary", arrears2025: 0, arrears2026: 45000 },
+            { name: "Namanya Micheal", role: "Member", arrears2025: 30000, arrears2026: 45000 },
+            { name: "Namayanja Anitah", role: "Member", arrears2025: 40000, arrears2026: 45000 },
+            { name: "Ahumuza Ruth Nuwa", role: "Member", arrears2025: 0, arrears2026: 45000 },
+            { name: "Mirembe Edith", role: "Member", arrears2025: 0, arrears2026: 45000 },
+            { name: "Biryaija Osbert", role: "Member", arrears2025: 0, arrears2026: 45000 },
+            { name: "Akamumpa Zakia", role: "Member", arrears2025: 40000, arrears2026: 45000 },
+            { name: "Kirabo Lukia", role: "Member", arrears2025: 40000, arrears2026: 45000 },
+            { name: "Mwesigwa Tyson", role: "Member", arrears2025: 30000, arrears2026: 45000 },
+            { name: "Ankunda Gift", role: "Member", arrears2025: 55000, arrears2026: 45000 },
+            { name: "Bamwesigye Davis", role: "Member", arrears2025: 60000, arrears2026: 45000 },
+            { name: "Bashemera Prossy", role: "Member", arrears2025: 60000, arrears2026: 45000 },
+            { name: "Kemigisha Maria", role: "Future Member", arrears2025: 0, arrears2026: 0, future: true }
+        ];
+
+        const MONTHLY = 5000;
+        const EXPECTED_2025 = 65000; // Dec 24 + Jan-Dec 25 = 13 months
+        const EXPECTED_2026 = 45000; // Jan-Sep 26 = 9 months
+
+        members.forEach(m => {
+            m.totalExpected = EXPECTED_2025 + EXPECTED_2026;
+            m.totalDebt = m.arrears2025 + m.arrears2026;
+            m.totalPaid = m.totalExpected - m.totalDebt;
+        });
+
+        const activeMembers = members.filter(m => !m.future);
+        const totalExpected = activeMembers.length * (EXPECTED_2025 + EXPECTED_2026);
+        const totalPaidAll = activeMembers.reduce((s, m) => s + m.totalPaid, 0);
+        const totalDebtAll = activeMembers.reduce((s, m) => s + m.totalDebt, 0);
+        const paidPercent = ((totalPaidAll / totalExpected) * 100).toFixed(1);
+
+        const memberPhotos = {
+            "Orimwesigwa Cyson": "Cyson.jpeg",
+            "Mugarura Albert": "Albert1.jpeg",
+            "Kihembo Patience": "Patience.jpeg",
+            "Namanya Micheal": "Micheal.jpeg",
+            "Namayanja Anitah": "Anitah.jpeg",
+            "Ahumuza Ruth Nuwa": "Ruth1.jpeg",
+            "Mirembe Edith": "Edith1.jpeg",
+            "Biryaija Osbert": "Osbert1.jpeg",
+            "Akamumpa Zakia": "",
+            "Kirabo Lukia": "Lukia.jpeg",
+            "Mwesigwa Tyson": "Tyson.jpeg",
+            "Ankunda Gift": "Gift.jpeg",
+            "Bamwesigye Davis": "Davis1.jpeg",
+            "Bashemera Prossy": "Prossy1.jpeg",
+            "Kemigisha Maria": "Maria2.jpeg"
+        };
+
+        const grid = document.getElementById('membersGrid');
+        [...members].sort((a, b) => b.totalPaid - a.totalPaid).forEach(m => {
+            const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+            const photo = memberPhotos[m.name];
+            const avatarContent = photo ? `<img src="${photo}" alt="${m.name}">` : initials;
+            const isFuture = m.future;
+            grid.innerHTML += `
+                <div class="member-card fade-up clickable" onclick="openModal('${m.name}')" ${isFuture ? 'style="opacity:0.75;border:2px dashed var(--primary-light)"' : ''}>
+                    <div class="member-avatar">${avatarContent}</div>
+                    <h4>${m.name}</h4>
+                    <div class="role">${m.role}</div>
+                    ${isFuture ? '<div class="paid" style="color:var(--primary);font-weight:600;">Joining When Older</div>' :
+                    `<div class="paid">Paid: <strong>${m.totalPaid.toLocaleString()} UGX</strong></div>
+                    ${m.totalDebt > 0 ? `<div class="debt">Arrears: <strong>${m.totalDebt.toLocaleString()} UGX</strong></div>` : `<div class="debt" style="color:var(--success)"><i class="fa-solid fa-circle-check"></i> Fully Paid</div>`}`}
+                </div>`;
+        });
+
+        document.getElementById('statCards').innerHTML = `
+            <div class="stat-card green">
+                <div class="stat-icon"><i class="fa-solid fa-money-bill-wave" style="color: var(--success);"></i></div>
+                <div class="stat-value">${totalPaidAll.toLocaleString()}</div>
+                <div class="stat-label">Cash In Hand (UGX)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-bullseye" style="color: var(--primary);"></i></div>
+                <div class="stat-value">${totalExpected.toLocaleString()}</div>
+                <div class="stat-label">Should Have (If All Paid Sep 26)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-calendar-check" style="color: var(--primary);"></i></div>
+                <div class="stat-value">${(activeMembers.length * 25 * MONTHLY).toLocaleString()}</div>
+                <div class="stat-label">Projected End of 2026 (25 Months)</div>
+            </div>
+            <div class="stat-card red">
+                <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i></div>
+                <div class="stat-value">${totalDebtAll.toLocaleString()}</div>
+                <div class="stat-label">Still Missing (UGX)</div>
+            </div>`;
+
+        const tbody = document.getElementById('paymentTable');
+        [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid).forEach((m, i) => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${m.name}</strong></td>
+                    <td>${m.role}</td>
+                    <td>${m.totalExpected.toLocaleString()}</td>
+                    <td>${m.totalPaid.toLocaleString()}</td>
+                    <td class="${m.totalDebt > 0 ? 'status-debt' : 'status-paid'}">${m.totalDebt > 0 ? m.totalDebt.toLocaleString() : '—'}</td>
+                    <td class="${m.totalDebt > 0 ? 'status-debt' : 'status-paid'}">${m.totalDebt > 0 ? '<i class="fa-solid fa-clock"></i> Arrears' : '<i class="fa-solid fa-circle-check"></i> Paid Up'}</td>
+                </tr>`;
+        });
+
+        // MONTH-BY-MONTH TRACKER
+        const months = [
+            { label: "Dec 24", key: "dec24", year: 2024 },
+            { label: "Jan 25", key: "jan25", year: 2025 },
+            { label: "Feb 25", key: "feb25", year: 2025 },
+            { label: "Mar 25", key: "mar25", year: 2025 },
+            { label: "Apr 25", key: "apr25", year: 2025 },
+            { label: "May 25", key: "may25", year: 2025 },
+            { label: "Jun 25", key: "jun25", year: 2025 },
+            { label: "Jul 25", key: "jul25", year: 2025 },
+            { label: "Aug 25", key: "aug25", year: 2025 },
+            { label: "Sep 25", key: "sep25", year: 2025 },
+            { label: "Oct 25", key: "oct25", year: 2025 },
+            { label: "Nov 25", key: "nov25", year: 2025 },
+            { label: "Dec 25", key: "dec25", year: 2025 },
+            { label: "Jan 26", key: "jan26", year: 2026 },
+            { label: "Feb 26", key: "feb26", year: 2026 },
+            { label: "Mar 26", key: "mar26", year: 2026 },
+            { label: "Apr 26", key: "apr26", year: 2026 },
+            { label: "May 26", key: "may26", year: 2026 },
+            { label: "Jun 26", key: "jun26", year: 2026 },
+            { label: "Jul 26", key: "jul26", year: 2026 },
+            { label: "Aug 26", key: "aug26", year: 2026 },
+            { label: "Sep 26", key: "sep26", year: 2026 }
+        ];
+
+        // Build payment status for each member (allocate payments chronologically)
+        function buildMonthStatus(m) {
+            const status = {};
+            const totalMonths = months.length; // 22
+            const monthsPaid = m.totalPaid / MONTHLY; // how many months they've paid
+
+            // Allocate payments from Dec 2024 forward
+            for (let i = 0; i < months.length; i++) {
+                if (i < monthsPaid) {
+                    status[months[i].key] = 'paid';
+                } else {
+                    status[months[i].key] = 'unpaid';
+                }
+            }
+            return status;
+        }
+
+        members.forEach(m => {
+            m.monthStatus = buildMonthStatus(m);
+            m.monthsPaidCount = Object.values(m.monthStatus).filter(v => v === 'paid').length;
+            m.monthsUnpaidCount = months.length - m.monthsPaidCount;
+        });
+
+        // RENDER MONTH GRID (sorted best to worst)
+        const monthGrid = document.getElementById('monthGrid');
+        let gridHTML = '<thead><tr><th class="name-col">Member</th>';
+        months.forEach((m, i) => {
+            gridHTML += `<th>${m.label}</th>`;
+        });
+        gridHTML += '<th>Paid</th><th>Left</th></tr></thead><tbody>';
+
+        [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid).forEach((m, idx) => {
+            const isLastOf2025 = idx === 12; // Dec 25 is index 12
+            gridHTML += `<tr${isLastOf2025 ? ' class="year-separator"' : ''}>`;
+            gridHTML += `<td class="name-cell">${m.name.split(' ').pop()}</td>`;
+            months.forEach(month => {
+                const s = m.monthStatus[month.key];
+                if (s === 'paid') {
+                    gridHTML += `<td class="paid"><i class="fa-solid fa-circle-check"></i></td>`;
+                } else {
+                    gridHTML += `<td class="unpaid"><i class="fa-solid fa-circle-xmark"></i></td>`;
+                }
+            });
+            gridHTML += `<td class="summary-cell summary-paid">${m.monthsPaidCount}</td>`;
+            gridHTML += `<td class="summary-cell summary-debt">${m.monthsUnpaidCount}</td>`;
+            gridHTML += '</tr>';
+        });
+        gridHTML += '</tbody>';
+        monthGrid.innerHTML = gridHTML;
+
+        // RENDER INDIVIDUAL MEMBER TRACKERS (sorted by most paid first)
+        const indiv = document.getElementById('individualTrackers');
+        [...members].filter(m => !m.future).sort((a, b) => b.monthsPaidCount - a.monthsPaidCount).forEach(m => {
+            const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+            const photo = memberPhotos[m.name];
+            const miniAvatar = photo ? `<img src="${photo}" alt="${m.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : initials;
+            let rows = '';
+            months.forEach(month => {
+                const s = m.monthStatus[month.key];
+                rows += `
+                    <div class="month-row">
+                        <span class="month-label">${month.label}</span>
+                        <span class="month-status ${s}">${s === 'paid' ? '<i class="fa-solid fa-circle-check"></i> 5,000 UGX — Paid' : '<i class="fa-solid fa-circle-xmark"></i> Not yet paid'}</span>
+                    </div>`;
+            });
+            indiv.innerHTML += `
+                <div class="individual-card clickable" onclick="openModal('${m.name}')"
+                    <div class="member-head">
+                        <div class="mini-avatar">${miniAvatar}</div>
+                        <div class="info">
+                            <h4>${m.name}</h4>
+                            <div class="role">${m.role}</div>
+                        </div>
+                    </div>
+                    ${rows}
+                    <div class="member-summary">
+                        <span style="color:var(--success)">Paid: ${m.monthsPaidCount} months (${(m.monthsPaidCount * MONTHLY).toLocaleString()} UGX)</span>
+                        <span style="color:var(--danger)">Remaining: ${m.monthsUnpaidCount} months (${m.totalDebt.toLocaleString()} UGX)</span>
+                    </div>
+                </div>`;
+        });
+
+        // CHARTS - sorted by best performing (exclude future members)
+        const sorted = [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid);
+        const sortedLabels = sorted.map(m => m.name.split(' ').pop());
+        const sortedPaid = sorted.map(m => m.totalPaid);
+        const sortedDebt = sorted.map(m => m.totalDebt);
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: sortedLabels,
+                datasets: [
+                    {
+                        label: 'Paid (UGX)',
+                        data: sortedPaid,
+                        backgroundColor: 'rgba(39, 174, 96, 0.8)',
+                        borderColor: 'rgba(39, 174, 96, 1)',
+                        borderWidth: 1,
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Arrears (UGX)',
+                        data: sortedDebt,
+                        backgroundColor: 'rgba(231, 76, 60, 0.7)',
+                        borderColor: 'rgba(231, 76, 60, 1)',
+                        borderWidth: 1,
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    x: { ticks: { font: { size: 11, family: 'Poppins' } } },
+                    y: { ticks: { callback: v => (v/1000) + 'k', font: { family: 'Poppins' } } }
+                }
+            }
+        });
+
+        // HORIZONTAL BAR CHART - Ranking
+        const horizCtx = document.getElementById('horizontalBarChart').getContext('2d');
+        const rankColors = sorted.map((m, i) => {
+            const pct = m.totalPaid / m.totalExpected;
+            if (pct >= 0.5) return '#27AE60';
+            if (pct >= 0.3) return '#2196F3';
+            if (pct >= 0.15) return '#FF9800';
+            return '#E74C3C';
+        });
+        new Chart(horizCtx, {
+            type: 'bar',
+            data: {
+                labels: sorted.map(m => m.name),
+                datasets: [{
+                    label: 'Paid (UGX)',
+                    data: sortedPaid,
+                    backgroundColor: rankColors,
+                    borderColor: rankColors.map(c => c),
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const m = sorted[ctx.dataIndex];
+                                return `Paid: ${m.totalPaid.toLocaleString()} UGX (${((m.totalPaid/m.totalExpected)*100).toFixed(0)}%)`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { callback: v => (v/1000) + 'k', font: { family: 'Poppins' } } },
+                    y: { ticks: { font: { size: 11, family: 'Poppins', weight: '600' } } }
+                }
+            }
+        });
+
+        // DOUGHNUT
+        const doughCtx = document.getElementById('doughnutChart').getContext('2d');
+        new Chart(doughCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Collected', 'Outstanding'],
+                datasets: [{
+                    data: [totalPaidAll, totalDebtAll],
+                    backgroundColor: ['#27AE60', '#E74C3C'],
+                    borderWidth: 0,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '65%',
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ctx.label + ': ' + ctx.raw.toLocaleString() + ' UGX'
+                        }
+                    }
+                }
+            }
+        });
+
+        // PROGRESS BARS - sorted best first (exclude future members)
+        const progList = document.getElementById('progressList');
+        sorted.forEach(m => {
+            const pct = ((m.totalPaid / m.totalExpected) * 100).toFixed(1);
+            let tier = 'prog-danger';
+            if (pct >= 50) tier = 'prog-excellent';
+            else if (pct >= 30) tier = 'prog-good';
+            else if (pct >= 15) tier = 'prog-warn';
+            const label = pct >= 50 ? 'Excellent' : pct >= 30 ? 'Good' : pct >= 15 ? 'Needs Work' : 'Behind';
+            progList.innerHTML += `
+                <div class="progress-item ${tier}">
+                    <div class="prog-top">
+                        <span class="prog-name">${m.name}</span>
+                        <span class="prog-percent">${pct}% — ${label}</span>
+                    </div>
+                    <div class="prog-bar">
+                        <div class="prog-fill" style="width: ${pct}%"></div>
+                    </div>
+                    <div class="prog-detail">${m.monthsPaidCount} of ${months.length} months paid | ${(m.totalPaid).toLocaleString()} UGX of ${m.totalExpected.toLocaleString()} UGX</div>
+                </div>`;
+        });
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 200) current = s.id;
+            });
+            navLinks.forEach(l => {
+                l.classList.remove('active');
+                if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+            });
+        });
+
+        navLinks.forEach(l => l.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.remove('open');
+        }));
+
+        // MODAL
+        function openModal(memberName) {
+            const m = members.find(mem => mem.name === memberName);
+            if (!m) return;
+            const photo = memberPhotos[m.name];
+            const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
+            const pct = m.future ? 0 : ((m.totalPaid / m.totalExpected) * 100).toFixed(1);
+            const monthsPaid = m.future ? 0 : m.totalPaid / MONTHLY;
+            const monthsLeft = m.future ? 0 : months.length - monthsPaid;
+
+            document.getElementById('modalHeader').innerHTML = `
+                <div class="modal-avatar">${photo ? `<img src="${photo}" alt="${m.name}">` : initials}</div>
+                <h3>${m.name}</h3>
+                <div class="modal-role">${m.role}</div>`;
+
+            if (m.future) {
+                document.getElementById('modalStats').innerHTML = '';
+                document.getElementById('modalProgress').innerHTML = '<p style="text-align:center;color:var(--text-light);padding:10px 0;">Future member — not yet part of savings.</p>';
+                document.getElementById('modalMonths').innerHTML = '';
+            } else {
+                document.getElementById('modalStats').innerHTML = `
+                    <div class="modal-stat green">
+                        <div class="val">${m.totalPaid.toLocaleString()}</div>
+                        <div class="lbl">Paid (UGX)</div>
+                    </div>
+                    <div class="modal-stat red">
+                        <div class="val">${m.totalDebt.toLocaleString()}</div>
+                        <div class="lbl">Arrears (UGX)</div>
+                    </div>
+                    <div class="modal-stat orange">
+                        <div class="val">${pct}%</div>
+                        <div class="lbl">Complete</div>
+                    </div>`;
+
+                document.getElementById('modalProgress').innerHTML = `
+                    <div class="prog-label">
+                        <span>${m.name.split(' ').pop()}'s Progress</span>
+                        <span>${pct}%</span>
+                    </div>
+                    <div class="prog-bar">
+                        <div class="prog-fill" style="width: ${pct}%"></div>
+                    </div>`;
+
+                let monthHTML = `<h4>Month-by-Month Record</h4><div class="modal-month-grid">`;
+                months.forEach(month => {
+                    const s = m.monthStatus[month.key];
+                    monthHTML += `
+                        <div class="modal-month-item ${s}">
+                            <i class="fa-solid fa-${s === 'paid' ? 'circle-check' : 'circle-xmark'}"></i>
+                            ${month.label}
+                        </div>`;
+                });
+                monthHTML += '</div>';
+                document.getElementById('modalMonths').innerHTML = monthHTML;
+            }
+
+            document.getElementById('memberModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('memberModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('memberModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
