@@ -705,8 +705,10 @@
         .month-grid tr:hover td {
             filter: brightness(0.97);
         }
-        .month-grid tr.year-separator td {
-            border-top: 3px solid var(--primary);
+        /* Marks the start of a new year inside the month tracker. */
+        .month-grid th.year-split,
+        .month-grid td.year-split {
+            border-left: 3px solid var(--primary);
         }
 
         /* INDIVIDUAL MEMBER TRACKER */
@@ -982,7 +984,7 @@
                     <div class="label">UGX / Month</div>
                 </div>
                 <div class="hero-stat">
-                    <div class="number">22</div>
+                    <div class="number">25</div>
                     <div class="label">Months Active</div>
                 </div>
             </div>
@@ -1029,7 +1031,7 @@
     <section id="savings">
         <div class="section-header fade-up">
             <h2>Savings <span class="accent">Dashboard</span></h2>
-            <p>Transparent tracking of every member's contributions as of September 2026.</p>
+            <p>Transparent tracking of every member's contributions as of December 2026.</p>
         </div>
 
         <div class="dashboard-top fade-up" id="statCards"></div>
@@ -1187,26 +1189,26 @@
 
     <script>
         const members = [
-            { name: "Orimwesigwa Cyson", role: "Chairperson", arrears2025: 15000, arrears2026: 45000 },
-            { name: "Mugarura Albert", role: "Treasurer", arrears2025: 0, arrears2026: 45000 },
-            { name: "Kihembo Patience", role: "General Secretary", arrears2025: 0, arrears2026: 45000 },
-            { name: "Namanya Micheal", role: "Member", arrears2025: 30000, arrears2026: 45000 },
-            { name: "Namayanja Anitah", role: "Member", arrears2025: 40000, arrears2026: 45000 },
-            { name: "Ahumuza Ruth Nuwa", role: "Member", arrears2025: 0, arrears2026: 45000 },
-            { name: "Mirembe Edith", role: "Member", arrears2025: 0, arrears2026: 45000 },
-            { name: "Biryaija Osbert", role: "Member", arrears2025: 0, arrears2026: 45000 },
-            { name: "Akamumpa Zakia", role: "Member", arrears2025: 40000, arrears2026: 45000 },
-            { name: "Kirabo Lucia", role: "Member", arrears2025: 40000, arrears2026: 45000 },
-            { name: "Mwesigwa Tyson", role: "Member", arrears2025: 30000, arrears2026: 45000 },
-            { name: "Ankunda Gift", role: "Member", arrears2025: 55000, arrears2026: 45000 },
-            { name: "Bamwesigye Davis", role: "Member", arrears2025: 60000, arrears2026: 45000 },
-            { name: "Bashemera Prossy", role: "Member", arrears2025: 60000, arrears2026: 45000 },
+            { name: "Orimwesigwa Cyson", role: "Chairperson", arrears2025: 15000, arrears2026: 60000 },
+            { name: "Mugarura Albert", role: "Treasurer", arrears2025: 0, arrears2026: 60000 },
+            { name: "Kihembo Patience", role: "General Secretary", arrears2025: 0, arrears2026: 60000 },
+            { name: "Namanya Micheal", role: "Member", arrears2025: 30000, arrears2026: 60000 },
+            { name: "Namayanja Anitah", role: "Member", arrears2025: 40000, arrears2026: 60000 },
+            { name: "Ahumuza Ruth Nuwa", role: "Member", arrears2025: 0, arrears2026: 60000 },
+            { name: "Mirembe Edith", role: "Member", arrears2025: 0, arrears2026: 60000 },
+            { name: "Biryaija Osbert", role: "Member", arrears2025: 0, arrears2026: 60000 },
+            { name: "Akamumpa Zakia", role: "Member", arrears2025: 40000, arrears2026: 60000 },
+            { name: "Kirabo Lucia", role: "Member", arrears2025: 40000, arrears2026: 60000 },
+            { name: "Mwesigwa Tyson", role: "Member", arrears2025: 30000, arrears2026: 60000 },
+            { name: "Ankunda Gift", role: "Member", arrears2025: 55000, arrears2026: 60000 },
+            { name: "Bamwesigye Davis", role: "Member", arrears2025: 60000, arrears2026: 60000 },
+            { name: "Bashemera Prossy", role: "Member", arrears2025: 60000, arrears2026: 60000 },
             { name: "Kemigisha Maria", role: "Future Member", arrears2025: 0, arrears2026: 0, future: true }
         ];
 
         const MONTHLY = 5000;
         const EXPECTED_2025 = 65000; // Dec 24 + Jan-Dec 25 = 13 months
-        const EXPECTED_2026 = 45000; // Jan-Sep 26 = 9 months
+        const EXPECTED_2026 = 60000; // Jan-Dec 26 = 12 months
 
         members.forEach(m => {
             m.totalExpected = EXPECTED_2025 + EXPECTED_2026;
@@ -1264,7 +1266,7 @@
             <div class="stat-card">
                 <div class="stat-icon"><i class="fa-solid fa-bullseye" style="color: var(--primary);"></i></div>
                 <div class="stat-value">${totalExpected.toLocaleString()}</div>
-                <div class="stat-label">Should Have (If All Paid Sep 26)</div>
+                <div class="stat-label">Should Have (If All Paid Dec 26)</div>
             </div>
             <div class="stat-card">
                 <div class="stat-icon"><i class="fa-solid fa-calendar-check" style="color: var(--primary);"></i></div>
@@ -1314,13 +1316,16 @@
             { label: "Jun 26", key: "jun26", year: 2026 },
             { label: "Jul 26", key: "jul26", year: 2026 },
             { label: "Aug 26", key: "aug26", year: 2026 },
-            { label: "Sep 26", key: "sep26", year: 2026 }
+            { label: "Sep 26", key: "sep26", year: 2026 },
+            { label: "Oct 26", key: "oct26", year: 2026 },
+            { label: "Nov 26", key: "nov26", year: 2026 },
+            { label: "Dec 26", key: "dec26", year: 2026 }
         ];
 
         // Build payment status for each member (allocate payments chronologically)
         function buildMonthStatus(m) {
             const status = {};
-            const totalMonths = months.length; // 22
+            const totalMonths = months.length; // 25
             const monthsPaid = m.totalPaid / MONTHLY; // how many months they've paid
 
             // Allocate payments from Dec 2024 forward
@@ -1344,20 +1349,22 @@
         const monthGrid = document.getElementById('monthGrid');
         let gridHTML = '<thead><tr><th class="name-col">Member</th>';
         months.forEach((m, i) => {
-            gridHTML += `<th>${m.label}</th>`;
+            const split = i > 0 && months[i - 1].year !== m.year;
+            gridHTML += `<th${split ? ' class="year-split"' : ''}>${m.label}</th>`;
         });
         gridHTML += '<th>Paid</th><th>Left</th></tr></thead><tbody>';
 
-        [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid).forEach((m, idx) => {
-            const isLastOf2025 = idx === 12; // Dec 25 is index 12
-            gridHTML += `<tr${isLastOf2025 ? ' class="year-separator"' : ''}>`;
+        [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid).forEach((m) => {
+            gridHTML += `<tr>`;
             gridHTML += `<td class="name-cell">${m.name.split(' ').pop()}</td>`;
-            months.forEach(month => {
+            months.forEach((month, i) => {
                 const s = m.monthStatus[month.key];
+                const split = i > 0 && months[i - 1].year !== month.year;
+                const cls = split ? 'year-split ' : '';
                 if (s === 'paid') {
-                    gridHTML += `<td class="paid"><i class="fa-solid fa-circle-check"></i></td>`;
+                    gridHTML += `<td class="${cls}paid"><i class="fa-solid fa-circle-check"></i></td>`;
                 } else {
-                    gridHTML += `<td class="unpaid"><i class="fa-solid fa-circle-xmark"></i></td>`;
+                    gridHTML += `<td class="${cls}unpaid"><i class="fa-solid fa-circle-xmark"></i></td>`;
                 }
             });
             gridHTML += `<td class="summary-cell summary-paid">${m.monthsPaidCount}</td>`;
