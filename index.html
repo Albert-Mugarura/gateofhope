@@ -690,6 +690,16 @@
             background: #F5F5F5;
             color: #BDBDBD;
         }
+        .month-grid td.na {
+            background: #FAFAFA;
+            color: #D5D5D5;
+            font-size: 0.65rem;
+        }
+        .month-grid td.partial {
+            background: #FFF8E1;
+            color: #F57C00;
+            font-weight: 700;
+        }
         .month-grid td.summary-cell {
             font-weight: 700;
             font-size: 0.8rem;
@@ -783,6 +793,15 @@
             background: #FFEBEE;
             color: #C62828;
         }
+        .individual-card .month-status.partial {
+            background: #FFF8E1;
+            color: #F57C00;
+        }
+        .individual-card .month-status.na {
+            background: #F5F5F5;
+            color: #BDBDBD;
+            font-weight: 500;
+        }
         .individual-card .member-summary {
             display: flex;
             justify-content: space-between;
@@ -811,6 +830,23 @@
         }
         .legend-dot.green { background: #E8F5E9; border: 1px solid #A5D6A7; }
         .legend-dot.red { background: #FFEBEE; border: 1px solid #EF9A9A; }
+        .legend-dot.amber { background: #FFF8E1; border: 1px solid #FFCC80; }
+        .legend-dot.grey { background: #F5F5F5; border: 1px solid #E0E0E0; }
+
+        /* DATA NOTICE */
+        .data-notice {
+            max-width: 1200px;
+            margin: 0 auto 24px;
+            padding: 14px 18px;
+            border-radius: var(--radius);
+            background: #FFF8E1;
+            border: 1px solid #FFE082;
+            color: #8D6E00;
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+        .data-notice strong { color: #6D5300; }
+        .data-notice ul { margin: 6px 0 0 18px; }
 
         /* MODAL */
         .modal-overlay {
@@ -945,6 +981,14 @@
             background: #FFEBEE;
             color: #C62828;
         }
+        .modal-month-item.partial {
+            background: #FFF8E1;
+            color: #F57C00;
+        }
+        .modal-month-item.na {
+            background: #F5F5F5;
+            color: #BDBDBD;
+        }
         .modal-month-item i { font-size: 0.7rem; }
 
         .clickable { cursor: pointer; }
@@ -976,15 +1020,15 @@
             <a href="#savings" class="btn-primary">View Savings Dashboard <i class="fa-solid fa-arrow-right"></i></a>
             <div class="hero-stats">
                 <div class="hero-stat">
-                    <div class="number">15</div>
+                    <div class="number" id="statMembers">15</div>
                     <div class="label">Members</div>
                 </div>
                 <div class="hero-stat">
-                    <div class="number">5,000</div>
+                    <div class="number" id="statMonthly">5,000</div>
                     <div class="label">UGX / Month</div>
                 </div>
                 <div class="hero-stat">
-                    <div class="number">25</div>
+                    <div class="number" id="statMonths">25</div>
                     <div class="label">Months Active</div>
                 </div>
             </div>
@@ -1023,7 +1067,7 @@
     <section id="members">
         <div class="section-header fade-up">
             <h2>Our <span class="accent">Members</span></h2>
-            <p>15 strong, united by blood and the vision of a prosperous future.</p>
+            <p><span id="membersCount">15</span> strong, united by blood and the vision of a prosperous future.</p>
         </div>
         <div class="members-grid" id="membersGrid"></div>
     </section>
@@ -1031,8 +1075,10 @@
     <section id="savings">
         <div class="section-header fade-up">
             <h2>Savings <span class="accent">Dashboard</span></h2>
-            <p>Transparent tracking of every member's contributions as of December 2026.</p>
+            <p>Transparent tracking of every member's contributions as of <span id="asOfLabel">December 2026</span>.</p>
         </div>
+
+        <div class="data-notice" id="dataNotice" style="display:none"></div>
 
         <div class="dashboard-top fade-up" id="statCards"></div>
 
@@ -1079,8 +1125,10 @@
             <h3><i class="fa-solid fa-calendar-days"></i> Month-by-Month Tracker (All Members)</h3>
             <p class="subtitle">Each member can see exactly which months they paid and which months they missed</p>
             <div class="legend">
-                <div class="legend-item"><div class="legend-dot green"></div> <i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> = Paid (5,000 UGX)</div>
+                <div class="legend-item"><div class="legend-dot green"></div> <i class="fa-solid fa-circle-check" style="color:#2E7D32;"></i> = Paid (<span id="legendMonthly">5,000</span> UGX)</div>
+                <div class="legend-item"><div class="legend-dot amber"></div> <i class="fa-solid fa-circle-half-stroke" style="color:#F57C00;"></i> = Part payment</div>
                 <div class="legend-item"><div class="legend-dot red"></div> <i class="fa-solid fa-circle-xmark" style="color:#C62828;"></i> = Not yet paid</div>
+                <div class="legend-item"><div class="legend-dot grey"></div> <i class="fa-solid fa-minus" style="color:#BDBDBD;"></i> = Not yet a member</div>
             </div>
             <br>
             <table class="month-grid" id="monthGrid"></table>
@@ -1142,28 +1190,7 @@
         <div class="motivation-box fade-up">
             <h2><i class="fa-solid fa-rocket"></i> Keep Pushing, Gate Of Hope!</h2>
             <p>If every member keeps saving faithfully, imagine where we'll be:</p>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="year">End of 2026</div>
-                    <div class="amount">1,750,000</div>
-                    <div class="note">14 × 5,000 × 25 months</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">End of 2027</div>
-                    <div class="amount">2,625,000</div>
-                    <div class="note">14 × 5,000 × 37 months</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">End of 2028</div>
-                    <div class="amount">3,465,000</div>
-                    <div class="note">14 × 5,000 × 49 months</div>
-                </div>
-                <div class="timeline-item">
-                    <div class="year">End of 2030</div>
-                    <div class="amount">5,110,000</div>
-                    <div class="note">14 × 5,000 × 73 months</div>
-                </div>
-            </div>
+            <div class="timeline" id="timeline"></div>
         </div>
     </section>
 
@@ -1188,460 +1215,734 @@
     </footer>
 
     <script>
-        const members = [
-            { name: "Orimwesigwa Cyson", role: "Chairperson", arrears2025: 15000, arrears2026: 60000 },
-            { name: "Mugarura Albert", role: "Treasurer", arrears2025: 0, arrears2026: 60000 },
-            { name: "Kihembo Patience", role: "General Secretary", arrears2025: 0, arrears2026: 60000 },
-            { name: "Namanya Micheal", role: "Member", arrears2025: 30000, arrears2026: 60000 },
-            { name: "Namayanja Anitah", role: "Member", arrears2025: 40000, arrears2026: 60000 },
-            { name: "Ahumuza Ruth Nuwa", role: "Member", arrears2025: 0, arrears2026: 60000 },
-            { name: "Mirembe Edith", role: "Member", arrears2025: 0, arrears2026: 60000 },
-            { name: "Biryaija Osbert", role: "Member", arrears2025: 0, arrears2026: 60000 },
-            { name: "Akamumpa Zakia", role: "Member", arrears2025: 40000, arrears2026: 60000 },
-            { name: "Kirabo Lucia", role: "Member", arrears2025: 40000, arrears2026: 60000 },
-            { name: "Mwesigwa Tyson", role: "Member", arrears2025: 30000, arrears2026: 60000 },
-            { name: "Ankunda Gift", role: "Member", arrears2025: 55000, arrears2026: 60000 },
-            { name: "Bamwesigye Davis", role: "Member", arrears2025: 60000, arrears2026: 60000 },
-            { name: "Bashemera Prossy", role: "Member", arrears2025: 60000, arrears2026: 60000 },
-            { name: "Kemigisha Maria", role: "Future Member", arrears2025: 0, arrears2026: 0, future: true }
-        ];
+        /* ============================================================
+           GATE OF HOPE — CONFIGURATION
+           This is the ONLY block you should ever need to edit by hand.
+           ============================================================ */
+        const CONFIG = {
+            /* --- Google Sheet (recommended) --------------------------
+               Paste the "Publish to web -> CSV" link for each tab.
+               Leave both empty ("") to use the CSV files in data/.   */
+            membersUrl:  "",
+            paymentsUrl: "",
 
-        const MONTHLY = 5000;
-        const EXPECTED_2025 = 65000; // Dec 24 + Jan-Dec 25 = 13 months
-        const EXPECTED_2026 = 60000; // Jan-Dec 26 = 12 months
+            /* --- Local files (used when the sheet is not set) ------- */
+            localMembers:  "data/members.csv",
+            localPayments: "data/payments.csv",
 
-        members.forEach(m => {
-            m.totalExpected = EXPECTED_2025 + EXPECTED_2026;
-            m.totalDebt = m.arrears2025 + m.arrears2026;
-            m.totalPaid = m.totalExpected - m.totalDebt;
-        });
+            /* --- Group settings ------------------------------------- */
+            groupStart: "2024-12",     // first month of savings (YYYY-MM)
+            monthly: 5000,             // default contribution per member (UGX)
+            asOf: "2026-12",           // null = automatically use the current month
+            projectionYears: [2026, 2027, 2028, 2030],
 
-        const activeMembers = members.filter(m => !m.future);
-        const totalExpected = activeMembers.length * (EXPECTED_2025 + EXPECTED_2026);
-        const totalPaidAll = activeMembers.reduce((s, m) => s + m.totalPaid, 0);
-        const totalDebtAll = activeMembers.reduce((s, m) => s + m.totalDebt, 0);
-        const paidPercent = ((totalPaidAll / totalExpected) * 100).toFixed(1);
-
-        const memberPhotos = {
-            "Orimwesigwa Cyson": "Cyson.jpeg",
-            "Mugarura Albert": "Albert1.jpeg",
-            "Kihembo Patience": "Patience.jpeg",
-            "Namanya Micheal": "Micheal.jpeg",
-            "Namayanja Anitah": "Anitah.jpeg",
-            "Ahumuza Ruth Nuwa": "Ruth1.jpeg",
-            "Mirembe Edith": "Edith1.jpeg",
-            "Biryaija Osbert": "Osbert1.jpeg",
-            "Akamumpa Zakia": "",
-            "Kirabo Lucia": "Lukia.jpeg",
-            "Mwesigwa Tyson": "Tyson.jpeg",
-            "Ankunda Gift": "Gift.jpeg",
-            "Bamwesigye Davis": "Davis1.jpeg",
-            "Bashemera Prossy": "Prossy1.jpeg",
-            "Kemigisha Maria": "Maria2.jpeg"
+            cacheKey: "goh_data_v1"
         };
 
-        const grid = document.getElementById('membersGrid');
-        [...members].sort((a, b) => b.totalPaid - a.totalPaid).forEach(m => {
-            const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
-            const photo = memberPhotos[m.name];
-            const avatarContent = photo ? `<img src="${photo}" alt="${m.name}">` : initials;
-            const isFuture = m.future;
-            grid.innerHTML += `
-                <div class="member-card fade-up clickable" onclick="openModal('${m.name}')" ${isFuture ? 'style="opacity:0.75;border:2px dashed var(--primary-light)"' : ''}>
-                    <div class="member-avatar">${avatarContent}</div>
-                    <h4>${m.name}</h4>
-                    <div class="role">${m.role}</div>
-                    ${isFuture ? '<div class="paid" style="color:var(--primary);font-weight:600;">Joining When Older</div>' :
-                    `<div class="paid">Paid: <strong>${m.totalPaid.toLocaleString()} UGX</strong></div>
-                    ${m.totalDebt > 0 ? `<div class="debt">Arrears: <strong>${m.totalDebt.toLocaleString()} UGX</strong></div>` : `<div class="debt" style="color:var(--success)"><i class="fa-solid fa-circle-check"></i> Fully Paid</div>`}`}
-                </div>`;
-        });
+        /* ============================================================
+           Everything below is computed. Do not edit.
+           ============================================================ */
 
-        document.getElementById('statCards').innerHTML = `
-            <div class="stat-card green">
-                <div class="stat-icon"><i class="fa-solid fa-money-bill-wave" style="color: var(--success);"></i></div>
-                <div class="stat-value">${totalPaidAll.toLocaleString()}</div>
-                <div class="stat-label">Cash In Hand (UGX)</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-bullseye" style="color: var(--primary);"></i></div>
-                <div class="stat-value">${totalExpected.toLocaleString()}</div>
-                <div class="stat-label">Should Have (If All Paid Dec 26)</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fa-solid fa-calendar-check" style="color: var(--primary);"></i></div>
-                <div class="stat-value">${(activeMembers.length * 25 * MONTHLY).toLocaleString()}</div>
-                <div class="stat-label">Projected End of 2026 (25 Months)</div>
-            </div>
-            <div class="stat-card red">
-                <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i></div>
-                <div class="stat-value">${totalDebtAll.toLocaleString()}</div>
-                <div class="stat-label">Still Missing (UGX)</div>
-            </div>`;
+        const MONTH_NAMES = ["January","February","March","April","May","June",
+                             "July","August","September","October","November","December"];
+        const MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun",
+                             "Jul","Aug","Sep","Oct","Nov","Dec"];
 
-        const tbody = document.getElementById('paymentTable');
-        [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid).forEach((m, i) => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td><strong>${m.name}</strong></td>
-                    <td>${m.role}</td>
-                    <td>${m.totalExpected.toLocaleString()}</td>
-                    <td>${m.totalPaid.toLocaleString()}</td>
-                    <td class="${m.totalDebt > 0 ? 'status-debt' : 'status-paid'}">${m.totalDebt > 0 ? m.totalDebt.toLocaleString() : '—'}</td>
-                    <td class="${m.totalDebt > 0 ? 'status-debt' : 'status-paid'}">${m.totalDebt > 0 ? '<i class="fa-solid fa-clock"></i> Arrears' : '<i class="fa-solid fa-circle-check"></i> Paid Up'}</td>
-                </tr>`;
-        });
+        const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const fmt = n => Math.round(Number(n) || 0).toLocaleString("en-US");
+        const normName = s => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 
-        // MONTH-BY-MONTH TRACKER
-        const months = [
-            { label: "Dec 24", key: "dec24", year: 2024 },
-            { label: "Jan 25", key: "jan25", year: 2025 },
-            { label: "Feb 25", key: "feb25", year: 2025 },
-            { label: "Mar 25", key: "mar25", year: 2025 },
-            { label: "Apr 25", key: "apr25", year: 2025 },
-            { label: "May 25", key: "may25", year: 2025 },
-            { label: "Jun 25", key: "jun25", year: 2025 },
-            { label: "Jul 25", key: "jul25", year: 2025 },
-            { label: "Aug 25", key: "aug25", year: 2025 },
-            { label: "Sep 25", key: "sep25", year: 2025 },
-            { label: "Oct 25", key: "oct25", year: 2025 },
-            { label: "Nov 25", key: "nov25", year: 2025 },
-            { label: "Dec 25", key: "dec25", year: 2025 },
-            { label: "Jan 26", key: "jan26", year: 2026 },
-            { label: "Feb 26", key: "feb26", year: 2026 },
-            { label: "Mar 26", key: "mar26", year: 2026 },
-            { label: "Apr 26", key: "apr26", year: 2026 },
-            { label: "May 26", key: "may26", year: 2026 },
-            { label: "Jun 26", key: "jun26", year: 2026 },
-            { label: "Jul 26", key: "jul26", year: 2026 },
-            { label: "Aug 26", key: "aug26", year: 2026 },
-            { label: "Sep 26", key: "sep26", year: 2026 },
-            { label: "Oct 26", key: "oct26", year: 2026 },
-            { label: "Nov 26", key: "nov26", year: 2026 },
-            { label: "Dec 26", key: "dec26", year: 2026 }
-        ];
-
-        // Build payment status for each member (allocate payments chronologically)
-        function buildMonthStatus(m) {
-            const status = {};
-            const totalMonths = months.length; // 25
-            const monthsPaid = m.totalPaid / MONTHLY; // how many months they've paid
-
-            // Allocate payments from Dec 2024 forward
-            for (let i = 0; i < months.length; i++) {
-                if (i < monthsPaid) {
-                    status[months[i].key] = 'paid';
-                } else {
-                    status[months[i].key] = 'unpaid';
-                }
-            }
-            return status;
+        function num(v) {
+            if (v === null || v === undefined || v === "") return 0;
+            const n = parseFloat(String(v).replace(/[^0-9.\-]/g, ""));
+            return isFinite(n) ? n : 0;
         }
 
-        members.forEach(m => {
-            m.monthStatus = buildMonthStatus(m);
-            m.monthsPaidCount = Object.values(m.monthStatus).filter(v => v === 'paid').length;
-            m.monthsUnpaidCount = months.length - m.monthsPaidCount;
-        });
+        function normMonth(v) {
+            const s = String(v ?? "").trim();
+            if (!s) return "";
+            let m = s.match(/^(\d{4})[-\/.](\d{1,2})/);
+            if (m) return m[1] + "-" + String(+m[2]).padStart(2, "0");
+            m = s.match(/^(\d{1,2})[-\/.](\d{4})$/);
+            if (m) return m[2] + "-" + String(+m[1]).padStart(2, "0");
+            const d = new Date(s);
+            if (!isNaN(d.getTime())) return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+            return "";
+        }
 
-        // RENDER MONTH GRID (sorted best to worst)
-        const monthGrid = document.getElementById('monthGrid');
-        let gridHTML = '<thead><tr><th class="name-col">Member</th>';
-        months.forEach((m, i) => {
-            const split = i > 0 && months[i - 1].year !== m.year;
-            gridHTML += `<th${split ? ' class="year-split"' : ''}>${m.label}</th>`;
-        });
-        gridHTML += '<th>Paid</th><th>Left</th></tr></thead><tbody>';
+        const monthKey = (y, m) => y + "-" + String(m).padStart(2, "0");
 
-        [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid).forEach((m) => {
-            gridHTML += `<tr>`;
-            gridHTML += `<td class="name-cell">${m.name.split(' ').pop()}</td>`;
-            months.forEach((month, i) => {
-                const s = m.monthStatus[month.key];
-                const split = i > 0 && months[i - 1].year !== month.year;
-                const cls = split ? 'year-split ' : '';
-                if (s === 'paid') {
-                    gridHTML += `<td class="${cls}paid"><i class="fa-solid fa-circle-check"></i></td>`;
-                } else {
-                    gridHTML += `<td class="${cls}unpaid"><i class="fa-solid fa-circle-xmark"></i></td>`;
-                }
-            });
-            gridHTML += `<td class="summary-cell summary-paid">${m.monthsPaidCount}</td>`;
-            gridHTML += `<td class="summary-cell summary-debt">${m.monthsUnpaidCount}</td>`;
-            gridHTML += '</tr>';
-        });
-        gridHTML += '</tbody>';
-        monthGrid.innerHTML = gridHTML;
+        function monthRange(startKey, endKey) {
+            const [sy, sm] = startKey.split("-").map(Number);
+            const [ey, em] = endKey.split("-").map(Number);
+            const out = [];
+            let y = sy, m = sm, guard = 0;
+            while ((y < ey || (y === ey && m <= em)) && guard++ < 1200) {
+                out.push({ key: monthKey(y, m), year: y, label: MONTH_SHORT[m - 1] + " " + String(y).slice(2) });
+                m++; if (m > 12) { m = 1; y++; }
+            }
+            return out;
+        }
 
-        // RENDER INDIVIDUAL MEMBER TRACKERS (sorted by most paid first)
-        const indiv = document.getElementById('individualTrackers');
-        [...members].filter(m => !m.future).sort((a, b) => b.monthsPaidCount - a.monthsPaidCount).forEach(m => {
-            const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
-            const photo = memberPhotos[m.name];
-            const miniAvatar = photo ? `<img src="${photo}" alt="${m.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : initials;
-            let rows = '';
-            months.forEach(month => {
-                const s = m.monthStatus[month.key];
-                rows += `
-                    <div class="month-row">
-                        <span class="month-label">${month.label}</span>
-                        <span class="month-status ${s}">${s === 'paid' ? '<i class="fa-solid fa-circle-check"></i> 5,000 UGX — Paid' : '<i class="fa-solid fa-circle-xmark"></i> Not yet paid'}</span>
-                    </div>`;
-            });
-            indiv.innerHTML += `
-                <div class="individual-card clickable" onclick="openModal('${m.name}')"
-                    <div class="member-head">
-                        <div class="mini-avatar">${miniAvatar}</div>
-                        <div class="info">
-                            <h4>${m.name}</h4>
-                            <div class="role">${m.role}</div>
-                        </div>
-                    </div>
-                    ${rows}
-                    <div class="member-summary">
-                        <span style="color:var(--success)">Paid: ${m.monthsPaidCount} months (${(m.monthsPaidCount * MONTHLY).toLocaleString()} UGX)</span>
-                        <span style="color:var(--danger)">Remaining: ${m.monthsUnpaidCount} months (${m.totalDebt.toLocaleString()} UGX)</span>
-                    </div>
-                </div>`;
-        });
+        function monthLabel(key) {
+            const [y, m] = key.split("-").map(Number);
+            return MONTH_NAMES[m - 1] + " " + y;
+        }
 
-        // CHARTS - sorted by best performing (exclude future members)
-        const sorted = [...members].filter(m => !m.future).sort((a, b) => b.totalPaid - a.totalPaid);
-        const sortedLabels = sorted.map(m => m.name.split(' ').pop());
-        const sortedPaid = sorted.map(m => m.totalPaid);
-        const sortedDebt = sorted.map(m => m.totalDebt);
+        /* ---------------- CSV parsing ---------------- */
 
-        const barCtx = document.getElementById('barChart').getContext('2d');
-        new Chart(barCtx, {
-            type: 'bar',
-            data: {
-                labels: sortedLabels,
-                datasets: [
-                    {
-                        label: 'Paid (UGX)',
-                        data: sortedPaid,
-                        backgroundColor: 'rgba(39, 174, 96, 0.8)',
-                        borderColor: 'rgba(39, 174, 96, 1)',
-                        borderWidth: 1,
-                        borderRadius: 6
-                    },
-                    {
-                        label: 'Arrears (UGX)',
-                        data: sortedDebt,
-                        backgroundColor: 'rgba(231, 76, 60, 0.7)',
-                        borderColor: 'rgba(231, 76, 60, 1)',
-                        borderWidth: 1,
-                        borderRadius: 6
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                plugins: { legend: { position: 'top' } },
-                scales: {
-                    x: { ticks: { font: { size: 11, family: 'Poppins' } } },
-                    y: { ticks: { callback: v => (v/1000) + 'k', font: { family: 'Poppins' } } }
+        function parseCSV(text) {
+            const rows = [];
+            const src = String(text).replace(/^\uFEFF/, "");
+            let row = [], field = "", inQuotes = false;
+
+            for (let i = 0; i < src.length; i++) {
+                const c = src[i];
+                if (inQuotes) {
+                    if (c === '"') {
+                        if (src[i + 1] === '"') { field += '"'; i++; }
+                        else inQuotes = false;
+                    } else field += c;
+                } else if (c === '"') {
+                    inQuotes = true;
+                } else if (c === ",") {
+                    row.push(field); field = "";
+                } else if (c === "\n") {
+                    row.push(field); rows.push(row); row = []; field = "";
+                } else if (c !== "\r") {
+                    field += c;
                 }
             }
-        });
+            if (field !== "" || row.length) { row.push(field); rows.push(row); }
+            return rows.filter(r => r.some(f => String(f).trim() !== ""));
+        }
 
-        // HORIZONTAL BAR CHART - Ranking
-        const horizCtx = document.getElementById('horizontalBarChart').getContext('2d');
-        const rankColors = sorted.map((m, i) => {
-            const pct = m.totalPaid / m.totalExpected;
-            if (pct >= 0.5) return '#27AE60';
-            if (pct >= 0.3) return '#2196F3';
-            if (pct >= 0.15) return '#FF9800';
-            return '#E74C3C';
-        });
-        new Chart(horizCtx, {
-            type: 'bar',
-            data: {
-                labels: sorted.map(m => m.name),
-                datasets: [{
-                    label: 'Paid (UGX)',
-                    data: sortedPaid,
-                    backgroundColor: rankColors,
-                    borderColor: rankColors.map(c => c),
-                    borderWidth: 1,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: ctx => {
-                                const m = sorted[ctx.dataIndex];
-                                return `Paid: ${m.totalPaid.toLocaleString()} UGX (${((m.totalPaid/m.totalExpected)*100).toFixed(0)}%)`;
+        function rowsToObjects(rows) {
+            if (!rows.length) return [];
+            const headers = rows[0].map(h => String(h).trim().toLowerCase().replace(/\s+/g, ""));
+            return rows.slice(1).map(r => {
+                const o = {};
+                headers.forEach((h, i) => { if (h) o[h] = String(r[i] ?? "").trim(); });
+                return o;
+            });
+        }
+
+        function pick(o, ...keys) {
+            for (const k of keys) {
+                if (o[k] !== undefined && o[k] !== "") return o[k];
+            }
+            return "";
+        }
+
+        /* ---------------- loading ---------------- */
+
+        async function fetchText(url) {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(url + " -> HTTP " + res.status);
+            return res.text();
+        }
+
+        async function loadRaw() {
+            const membersSource  = CONFIG.membersUrl  || CONFIG.localMembers;
+            const paymentsSource = CONFIG.paymentsUrl || CONFIG.localPayments;
+
+            try {
+                const [membersText, paymentsText] = await Promise.all([
+                    fetchText(membersSource),
+                    fetchText(paymentsSource)
+                ]);
+                const payload = { membersText, paymentsText, savedAt: Date.now() };
+                try { localStorage.setItem(CONFIG.cacheKey, JSON.stringify(payload)); } catch (e) {}
+                return Object.assign({}, payload, { stale: false });
+            } catch (err) {
+                console.warn("[GateOfHope] Live data unavailable, falling back to cache.", err);
+                try {
+                    const cached = JSON.parse(localStorage.getItem(CONFIG.cacheKey) || "null");
+                    if (cached && cached.membersText && cached.paymentsText) {
+                        return Object.assign({}, cached, { stale: true });
+                    }
+                } catch (e) {}
+                throw err;
+            }
+        }
+
+        /* ---------------- model ---------------- */
+
+        let MODEL = null;
+
+        function buildModel(memberRows, paymentRows) {
+            const warnings = [];
+
+            const startKey = normMonth(CONFIG.groupStart) || "2024-12";
+            const now = new Date();
+            const currentKey = monthKey(now.getFullYear(), now.getMonth() + 1);
+            let asOfKey = normMonth(CONFIG.asOf) || currentKey;
+            if (asOfKey < startKey) asOfKey = startKey;
+
+            const months = monthRange(startKey, asOfKey);
+
+            const members = memberRows.map(r => {
+                const name = pick(r, "name", "member", "membername", "fullname").trim();
+                if (!name) return null;
+
+                const statusRaw = pick(r, "status");
+                const activeRaw = pick(r, "active");
+                let future = false;
+                if (statusRaw) future = /^(future|joining|inactive|no|false)$/i.test(statusRaw);
+                else if (activeRaw) future = /^(false|no|0)$/i.test(activeRaw);
+
+                return {
+                    name,
+                    role: pick(r, "role", "position") || "Member",
+                    photo: pick(r, "photo", "picture", "image"),
+                    joined: normMonth(pick(r, "joined", "start", "since")) || startKey,
+                    future,
+                    monthly: num(pick(r, "monthly", "contribution")) || CONFIG.monthly
+                };
+            }).filter(Boolean);
+
+            const byName = new Map();
+            members.forEach(m => {
+                const k = normName(m.name);
+                if (byName.has(k)) warnings.push('Duplicate member name: "' + m.name + '"');
+                byName.set(k, m);
+            });
+
+            const paymentsByMember = new Map();
+            (paymentRows || []).forEach(r => {
+                const rawName = pick(r, "member", "name", "membername").trim();
+                const target = byName.get(normName(rawName));
+                if (!target) {
+                    warnings.push('Payment ignored — unknown member: "' + rawName + '"');
+                    return;
+                }
+                const month = normMonth(pick(r, "month", "formonth", "period", "for", "monthcovered"));
+                const amount = num(pick(r, "amount", "paid", "ugx", "value"));
+                if (!month) {
+                    warnings.push('Payment ignored — no valid month for "' + rawName + '"');
+                    return;
+                }
+                if (amount <= 0) {
+                    warnings.push('Payment ignored — no amount for "' + rawName + '" (' + month + ')');
+                    return;
+                }
+                const k = normName(rawName);
+                if (!paymentsByMember.has(k)) paymentsByMember.set(k, {});
+                const bucket = paymentsByMember.get(k);
+                bucket[month] = (bucket[month] || 0) + amount;
+            });
+
+            members.forEach(m => {
+                const bucket = paymentsByMember.get(normName(m.name)) || {};
+                m.monthStatus = {};
+                m.monthPaid = {};
+                m.totalExpected = 0;
+                m.totalPaid = 0;
+                m.monthsPaidCount = 0;
+                m.monthsPartialCount = 0;
+                m.monthsUnpaidCount = 0;
+
+                months.forEach(mo => {
+                    if (m.future || mo.key < m.joined) {
+                        m.monthStatus[mo.key] = "na";
+                        m.monthPaid[mo.key] = 0;
+                        return;
+                    }
+                    m.totalExpected += m.monthly;
+                    const paid = bucket[mo.key] || 0;
+                    m.monthPaid[mo.key] = paid;
+                    m.totalPaid += paid;
+
+                    if (paid <= 0) {
+                        m.monthStatus[mo.key] = "unpaid";
+                        m.monthsUnpaidCount++;
+                    } else if (paid >= m.monthly) {
+                        m.monthStatus[mo.key] = "paid";
+                        m.monthsPaidCount++;
+                    } else {
+                        m.monthStatus[mo.key] = "partial";
+                        m.monthsPartialCount++;
+                    }
+                });
+
+                m.totalDebt = Math.max(0, m.totalExpected - m.totalPaid);
+                m.monthsDue = m.monthsPaidCount + m.monthsPartialCount + m.monthsUnpaidCount;
+                m.pct = m.totalExpected > 0 ? (m.totalPaid / m.totalExpected) * 100 : 0;
+            });
+
+            const active = members.filter(m => !m.future);
+            const totals = {
+                expected: active.reduce((s, m) => s + m.totalExpected, 0),
+                paid:     active.reduce((s, m) => s + m.totalPaid, 0),
+                debt:     active.reduce((s, m) => s + m.totalDebt, 0)
+            };
+            totals.pct = totals.expected > 0 ? (totals.paid / totals.expected) * 100 : 0;
+
+            return { months, members, active, asOfKey, startKey, totals, warnings };
+        }
+
+        /* ---------------- helpers for projections ---------------- */
+
+        function monthsToYearEnd(year) {
+            const startY = +MODEL.startKey.slice(0, 4);
+            const startM = +MODEL.startKey.slice(5, 7);
+            return (year - startY) * 12 + (12 - startM + 1);
+        }
+
+        function projectionYears() {
+            const asOfYear = +MODEL.asOfKey.slice(0, 4);
+            const years = CONFIG.projectionYears.filter(y => y >= asOfYear);
+            return years.length ? years : [asOfYear];
+        }
+
+        /* ---------------- rendering ---------------- */
+
+        function memberAvatar(m, size) {
+            const initials = m.name.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+            if (m.photo) {
+                const style = size ? ' style="width:100%;height:100%;object-fit:cover;border-radius:50%;"' : "";
+                return '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '"' + style + ">";
+            }
+            return esc(initials);
+        }
+
+        function renderAll(model) {
+            const { months, members, active, asOfKey, totals, warnings } = model;
+
+            /* --- static text that used to be hardcoded --- */
+            document.getElementById("statMembers").textContent  = members.length;
+            document.getElementById("statMonthly").textContent  = fmt(CONFIG.monthly);
+            document.getElementById("statMonths").textContent   = months.length;
+            document.getElementById("membersCount").textContent = members.length;
+            document.getElementById("asOfLabel").textContent    = monthLabel(asOfKey);
+            document.getElementById("legendMonthly").textContent = fmt(CONFIG.monthly);
+
+            /* --- member cards --- */
+            const grid = document.getElementById("membersGrid");
+            grid.innerHTML = "";
+            [...members].sort((a, b) => b.totalPaid - a.totalPaid).forEach(m => {
+                const isFuture = m.future;
+                const body = isFuture
+                    ? '<div class="paid" style="color:var(--primary);font-weight:600;">Joining When Older</div>'
+                    : '<div class="paid">Paid: <strong>' + fmt(m.totalPaid) + ' UGX</strong></div>' +
+                      (m.totalDebt > 0
+                        ? '<div class="debt">Arrears: <strong>' + fmt(m.totalDebt) + ' UGX</strong></div>'
+                        : '<div class="debt" style="color:var(--success)"><i class="fa-solid fa-circle-check"></i> Fully Paid</div>');
+
+                grid.innerHTML +=
+                    '<div class="member-card fade-up clickable" data-member="' + esc(m.name) + '"' +
+                    (isFuture ? ' style="opacity:0.75;border:2px dashed var(--primary-light)"' : "") + ">" +
+                        '<div class="member-avatar">' + memberAvatar(m) + "</div>" +
+                        "<h4>" + esc(m.name) + "</h4>" +
+                        '<div class="role">' + esc(m.role) + "</div>" +
+                        body +
+                    "</div>";
+            });
+
+            /* --- stat cards --- */
+            const years = projectionYears();
+            const firstYear = years[0];
+            document.getElementById("statCards").innerHTML =
+                '<div class="stat-card green">' +
+                    '<div class="stat-icon"><i class="fa-solid fa-money-bill-wave" style="color: var(--success);"></i></div>' +
+                    '<div class="stat-value">' + fmt(totals.paid) + "</div>" +
+                    '<div class="stat-label">Cash In Hand (UGX)</div>' +
+                "</div>" +
+                '<div class="stat-card">' +
+                    '<div class="stat-icon"><i class="fa-solid fa-bullseye" style="color: var(--primary);"></i></div>' +
+                    '<div class="stat-value">' + fmt(totals.expected) + "</div>" +
+                    '<div class="stat-label">Should Have (If All Paid ' + esc(monthLabel(asOfKey)) + ")</div>" +
+                "</div>" +
+                '<div class="stat-card">' +
+                    '<div class="stat-icon"><i class="fa-solid fa-calendar-check" style="color: var(--primary);"></i></div>' +
+                    '<div class="stat-value">' + fmt(active.length * monthsToYearEnd(firstYear) * CONFIG.monthly) + "</div>" +
+                    '<div class="stat-label">Projected End of ' + firstYear + " (" + monthsToYearEnd(firstYear) + " Months)</div>" +
+                "</div>" +
+                '<div class="stat-card red">' +
+                    '<div class="stat-icon"><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i></div>' +
+                    '<div class="stat-value">' + fmt(totals.debt) + "</div>" +
+                    '<div class="stat-label">Still Missing (UGX)</div>' +
+                "</div>";
+
+            /* --- payment table --- */
+            const tbody = document.getElementById("paymentTable");
+            tbody.innerHTML = "";
+            [...active].sort((a, b) => b.totalPaid - a.totalPaid).forEach((m, i) => {
+                const owes = m.totalDebt > 0;
+                tbody.innerHTML +=
+                    "<tr>" +
+                        "<td>" + (i + 1) + "</td>" +
+                        "<td><strong>" + esc(m.name) + "</strong></td>" +
+                        "<td>" + esc(m.role) + "</td>" +
+                        "<td>" + fmt(m.totalExpected) + "</td>" +
+                        "<td>" + fmt(m.totalPaid) + "</td>" +
+                        '<td class="' + (owes ? "status-debt" : "status-paid") + '">' + (owes ? fmt(m.totalDebt) : "&mdash;") + "</td>" +
+                        '<td class="' + (owes ? "status-debt" : "status-paid") + '">' +
+                            (owes ? '<i class="fa-solid fa-clock"></i> Arrears' : '<i class="fa-solid fa-circle-check"></i> Paid Up') +
+                        "</td>" +
+                    "</tr>";
+            });
+
+            /* --- month-by-month grid --- */
+            const monthGrid = document.getElementById("monthGrid");
+            let gridHTML = '<thead><tr><th class="name-col">Member</th>';
+            months.forEach((mo, i) => {
+                const split = i > 0 && months[i - 1].year !== mo.year;
+                gridHTML += "<th" + (split ? ' class="year-split"' : "") + ">" + mo.label + "</th>";
+            });
+            gridHTML += "<th>Paid</th><th>Left</th></tr></thead><tbody>";
+
+            [...active].sort((a, b) => b.totalPaid - a.totalPaid).forEach(m => {
+                gridHTML += "<tr>";
+                gridHTML += '<td class="name-cell">' + esc(m.name.split(" ").pop()) + "</td>";
+                months.forEach((mo, i) => {
+                    const s = m.monthStatus[mo.key];
+                    const split = i > 0 && months[i - 1].year !== mo.year;
+                    const cls = (split ? "year-split " : "") + s;
+                    let icon = "circle-xmark";
+                    if (s === "paid") icon = "circle-check";
+                    else if (s === "partial") icon = "circle-half-stroke";
+                    else if (s === "na") icon = "minus";
+                    const title = s === "partial"
+                        ? ' title="Part payment: ' + fmt(m.monthPaid[mo.key]) + " of " + fmt(m.monthly) + ' UGX"'
+                        : s === "na" ? ' title="Not yet a member"' : "";
+                    gridHTML += '<td class="' + cls + '"' + title + '><i class="fa-solid fa-' + icon + '"></i></td>';
+                });
+                gridHTML += '<td class="summary-cell summary-paid">' + m.monthsPaidCount + "</td>";
+                gridHTML += '<td class="summary-cell summary-debt">' + (m.monthsUnpaidCount + m.monthsPartialCount) + "</td>";
+                gridHTML += "</tr>";
+            });
+            gridHTML += "</tbody>";
+            monthGrid.innerHTML = gridHTML;
+
+            /* --- individual trackers --- */
+            const indiv = document.getElementById("individualTrackers");
+            indiv.innerHTML = "";
+            [...active].sort((a, b) => b.monthsPaidCount - a.monthsPaidCount).forEach(m => {
+                let rows = "";
+                months.forEach(mo => {
+                    const s = m.monthStatus[mo.key];
+                    let text, icon;
+                    if (s === "paid") {
+                        icon = "circle-check";
+                        text = fmt(m.monthly) + " UGX &mdash; Paid";
+                    } else if (s === "partial") {
+                        icon = "circle-half-stroke";
+                        text = fmt(m.monthPaid[mo.key]) + " of " + fmt(m.monthly) + " UGX";
+                    } else if (s === "na") {
+                        icon = "minus";
+                        text = "Not yet a member";
+                    } else {
+                        icon = "circle-xmark";
+                        text = "Not yet paid";
+                    }
+                    rows +=
+                        '<div class="month-row">' +
+                            '<span class="month-label">' + mo.label + "</span>" +
+                            '<span class="month-status ' + s + '"><i class="fa-solid fa-' + icon + '"></i> ' + text + "</span>" +
+                        "</div>";
+                });
+                indiv.innerHTML +=
+                    '<div class="individual-card clickable" data-member="' + esc(m.name) + '">' +
+                        '<div class="member-head">' +
+                            '<div class="mini-avatar">' + memberAvatar(m, true) + "</div>" +
+                            '<div class="info">' +
+                                "<h4>" + esc(m.name) + "</h4>" +
+                                '<div class="role">' + esc(m.role) + "</div>" +
+                            "</div>" +
+                        "</div>" +
+                        rows +
+                        '<div class="member-summary">' +
+                            '<span style="color:var(--success)">Paid: ' + m.monthsPaidCount + " months (" + fmt(m.totalPaid) + ' UGX)</span>' +
+                            '<span style="color:var(--danger)">Remaining: ' + (m.monthsUnpaidCount + m.monthsPartialCount) + " months (" + fmt(m.totalDebt) + ' UGX)</span>' +
+                        "</div>" +
+                    "</div>";
+            });
+
+            /* --- charts --- */
+            const sorted = [...active].sort((a, b) => b.totalPaid - a.totalPaid);
+            if (typeof Chart !== "undefined") {
+                new Chart(document.getElementById("barChart").getContext("2d"), {
+                    type: "bar",
+                    data: {
+                        labels: sorted.map(m => m.name.split(" ").pop()),
+                        datasets: [
+                            {
+                                label: "Paid (UGX)",
+                                data: sorted.map(m => m.totalPaid),
+                                backgroundColor: "rgba(39, 174, 96, 0.8)",
+                                borderColor: "rgba(39, 174, 96, 1)",
+                                borderWidth: 1,
+                                borderRadius: 6
+                            },
+                            {
+                                label: "Arrears (UGX)",
+                                data: sorted.map(m => m.totalDebt),
+                                backgroundColor: "rgba(231, 76, 60, 0.7)",
+                                borderColor: "rgba(231, 76, 60, 1)",
+                                borderWidth: 1,
+                                borderRadius: 6
                             }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: "top" } },
+                        scales: {
+                            x: { ticks: { font: { size: 11, family: "Poppins" } } },
+                            y: { ticks: { callback: v => (v / 1000) + "k", font: { family: "Poppins" } } }
                         }
                     }
-                },
-                scales: {
-                    x: { ticks: { callback: v => (v/1000) + 'k', font: { family: 'Poppins' } } },
-                    y: { ticks: { font: { size: 11, family: 'Poppins', weight: '600' } } }
-                }
-            }
-        });
+                });
 
-        // DOUGHNUT
-        const doughCtx = document.getElementById('doughnutChart').getContext('2d');
-        new Chart(doughCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Collected', 'Outstanding'],
-                datasets: [{
-                    data: [totalPaidAll, totalDebtAll],
-                    backgroundColor: ['#27AE60', '#E74C3C'],
-                    borderWidth: 0,
-                    hoverOffset: 8
-                }]
-            },
-            options: {
-                responsive: true,
-                cutout: '65%',
-                plugins: {
-                    legend: { position: 'bottom' },
-                    tooltip: {
-                        callbacks: {
-                            label: ctx => ctx.label + ': ' + ctx.raw.toLocaleString() + ' UGX'
+                const rankColors = sorted.map(m => {
+                    const pct = m.pct / 100;
+                    if (pct >= 0.5) return "#27AE60";
+                    if (pct >= 0.3) return "#2196F3";
+                    if (pct >= 0.15) return "#FF9800";
+                    return "#E74C3C";
+                });
+
+                new Chart(document.getElementById("horizontalBarChart").getContext("2d"), {
+                    type: "bar",
+                    data: {
+                        labels: sorted.map(m => m.name),
+                        datasets: [{
+                            label: "Paid (UGX)",
+                            data: sorted.map(m => m.totalPaid),
+                            backgroundColor: rankColors,
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        indexAxis: "y",
+                        responsive: true,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx => {
+                                        const m = sorted[ctx.dataIndex];
+                                        return "Paid: " + fmt(m.totalPaid) + " UGX (" + m.pct.toFixed(0) + "%)";
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: { ticks: { callback: v => (v / 1000) + "k", font: { family: "Poppins" } } },
+                            y: { ticks: { font: { size: 11, family: "Poppins", weight: "600" } } }
                         }
                     }
-                }
+                });
+
+                new Chart(document.getElementById("doughnutChart").getContext("2d"), {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Collected", "Outstanding"],
+                        datasets: [{
+                            data: [totals.paid, totals.debt],
+                            backgroundColor: ["#27AE60", "#E74C3C"],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        cutout: "65%",
+                        plugins: {
+                            legend: { position: "bottom" },
+                            tooltip: { callbacks: { label: ctx => ctx.label + ": " + fmt(ctx.raw) + " UGX" } }
+                        }
+                    }
+                });
             }
-        });
 
-        // PROGRESS BARS - sorted best first (exclude future members)
-        const progList = document.getElementById('progressList');
-        sorted.forEach(m => {
-            const pct = ((m.totalPaid / m.totalExpected) * 100).toFixed(1);
-            let tier = 'prog-danger';
-            if (pct >= 50) tier = 'prog-excellent';
-            else if (pct >= 30) tier = 'prog-good';
-            else if (pct >= 15) tier = 'prog-warn';
-            const label = pct >= 50 ? 'Excellent' : pct >= 30 ? 'Good' : pct >= 15 ? 'Needs Work' : 'Behind';
-            progList.innerHTML += `
-                <div class="progress-item ${tier}">
-                    <div class="prog-top">
-                        <span class="prog-name">${m.name}</span>
-                        <span class="prog-percent">${pct}% — ${label}</span>
-                    </div>
-                    <div class="prog-bar">
-                        <div class="prog-fill" style="width: ${pct}%"></div>
-                    </div>
-                    <div class="prog-detail">${m.monthsPaidCount} of ${months.length} months paid | ${(m.totalPaid).toLocaleString()} UGX of ${m.totalExpected.toLocaleString()} UGX</div>
-                </div>`;
-        });
+            /* --- progress bars --- */
+            const progList = document.getElementById("progressList");
+            progList.innerHTML = "";
+            sorted.forEach(m => {
+                const pct = m.pct;
+                let tier = "prog-danger";
+                if (pct >= 50) tier = "prog-excellent";
+                else if (pct >= 30) tier = "prog-good";
+                else if (pct >= 15) tier = "prog-warn";
+                const label = pct >= 50 ? "Excellent" : pct >= 30 ? "Good" : pct >= 15 ? "Needs Work" : "Behind";
 
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-links a');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(s => {
-                if (window.scrollY >= s.offsetTop - 200) current = s.id;
+                progList.innerHTML +=
+                    '<div class="progress-item ' + tier + '">' +
+                        '<div class="prog-top">' +
+                            '<span class="prog-name">' + esc(m.name) + "</span>" +
+                            '<span class="prog-percent">' + pct.toFixed(1) + "% &mdash; " + label + "</span>" +
+                        "</div>" +
+                        '<div class="prog-bar">' +
+                            '<div class="prog-fill" style="width: ' + Math.min(100, pct) + '%"></div>' +
+                        "</div>" +
+                        '<div class="prog-detail">' + m.monthsPaidCount + " of " + m.monthsDue + " months paid | " +
+                            fmt(m.totalPaid) + " UGX of " + fmt(m.totalExpected) + " UGX</div>" +
+                    "</div>";
             });
-            navLinks.forEach(l => {
-                l.classList.remove('active');
-                if (l.getAttribute('href') === '#' + current) l.classList.add('active');
-            });
-        });
 
-        navLinks.forEach(l => l.addEventListener('click', () => {
-            document.querySelector('.nav-links').classList.remove('open');
-        }));
+            /* --- projections --- */
+            document.getElementById("timeline").innerHTML = years.map(y => {
+                const n = monthsToYearEnd(y);
+                return '<div class="timeline-item">' +
+                    '<div class="year">End of ' + y + "</div>" +
+                    '<div class="amount">' + fmt(active.length * n * CONFIG.monthly) + "</div>" +
+                    '<div class="note">' + active.length + " &times; " + fmt(CONFIG.monthly) + " &times; " + n + " months</div>" +
+                "</div>";
+            }).join("");
 
-        // MODAL
+            /* --- data notice --- */
+            const notice = document.getElementById("dataNotice");
+            const bits = [];
+            if (model.stale) {
+                bits.push("<strong>Showing saved data.</strong> The live source could not be reached, so the last copy saved in this browser is being shown. It may be out of date.");
+            }
+            if (warnings.length) {
+                bits.push("<strong>Problems found in the data:</strong><ul>" +
+                    warnings.slice(0, 8).map(w => "<li>" + esc(w) + "</li>").join("") +
+                    (warnings.length > 8 ? "<li>&hellip;and " + (warnings.length - 8) + " more (see browser console)</li>" : "") +
+                    "</ul>");
+            }
+            if (bits.length) {
+                notice.innerHTML = bits.join("");
+                notice.style.display = "block";
+            } else {
+                notice.style.display = "none";
+            }
+        }
+
+        /* ---------------- modal ---------------- */
+
+        function findMember(name) {
+            const k = normName(name);
+            return MODEL ? MODEL.members.find(m => normName(m.name) === k) : null;
+        }
+
         function openModal(memberName) {
-            const m = members.find(mem => mem.name === memberName);
+            const m = findMember(memberName);
             if (!m) return;
-            const photo = memberPhotos[m.name];
-            const initials = m.name.split(' ').map(w => w[0]).join('').slice(0, 2);
-            const pct = m.future ? 0 : ((m.totalPaid / m.totalExpected) * 100).toFixed(1);
-            const monthsPaid = m.future ? 0 : m.totalPaid / MONTHLY;
-            const monthsLeft = m.future ? 0 : months.length - monthsPaid;
 
-            document.getElementById('modalHeader').innerHTML = `
-                <div class="modal-avatar">${photo ? `<img src="${photo}" alt="${m.name}">` : initials}</div>
-                <h3>${m.name}</h3>
-                <div class="modal-role">${m.role}</div>`;
+            const pct = m.pct.toFixed(1);
+
+            document.getElementById("modalHeader").innerHTML =
+                '<div class="modal-avatar">' + memberAvatar(m) + "</div>" +
+                "<h3>" + esc(m.name) + "</h3>" +
+                '<div class="modal-role">' + esc(m.role) + "</div>";
 
             if (m.future) {
-                document.getElementById('modalStats').innerHTML = '';
-                document.getElementById('modalProgress').innerHTML = '<p style="text-align:center;color:var(--text-light);padding:10px 0;">Future member — not yet part of savings.</p>';
-                document.getElementById('modalMonths').innerHTML = '';
+                document.getElementById("modalStats").innerHTML = "";
+                document.getElementById("modalProgress").innerHTML =
+                    '<p style="text-align:center;color:var(--text-light);padding:10px 0;">Future member &mdash; not yet part of savings.</p>';
+                document.getElementById("modalMonths").innerHTML = "";
             } else {
-                document.getElementById('modalStats').innerHTML = `
-                    <div class="modal-stat green">
-                        <div class="val">${m.totalPaid.toLocaleString()}</div>
-                        <div class="lbl">Paid (UGX)</div>
-                    </div>
-                    <div class="modal-stat red">
-                        <div class="val">${m.totalDebt.toLocaleString()}</div>
-                        <div class="lbl">Arrears (UGX)</div>
-                    </div>
-                    <div class="modal-stat orange">
-                        <div class="val">${pct}%</div>
-                        <div class="lbl">Complete</div>
-                    </div>`;
+                document.getElementById("modalStats").innerHTML =
+                    '<div class="modal-stat green"><div class="val">' + fmt(m.totalPaid) + '</div><div class="lbl">Paid (UGX)</div></div>' +
+                    '<div class="modal-stat red"><div class="val">' + fmt(m.totalDebt) + '</div><div class="lbl">Arrears (UGX)</div></div>' +
+                    '<div class="modal-stat orange"><div class="val">' + pct + '%</div><div class="lbl">Complete</div></div>';
 
-                document.getElementById('modalProgress').innerHTML = `
-                    <div class="prog-label">
-                        <span>${m.name.split(' ').pop()}'s Progress</span>
-                        <span>${pct}%</span>
-                    </div>
-                    <div class="prog-bar">
-                        <div class="prog-fill" style="width: ${pct}%"></div>
-                    </div>`;
+                document.getElementById("modalProgress").innerHTML =
+                    '<div class="prog-label">' +
+                        "<span>" + esc(m.name.split(" ").pop()) + "'s Progress</span>" +
+                        "<span>" + pct + "%</span>" +
+                    "</div>" +
+                    '<div class="prog-bar"><div class="prog-fill" style="width: ' + Math.min(100, m.pct) + '%"></div></div>';
 
-                let monthHTML = `<h4>Month-by-Month Record</h4><div class="modal-month-grid">`;
-                months.forEach(month => {
-                    const s = m.monthStatus[month.key];
-                    monthHTML += `
-                        <div class="modal-month-item ${s}">
-                            <i class="fa-solid fa-${s === 'paid' ? 'circle-check' : 'circle-xmark'}"></i>
-                            ${month.label}
-                        </div>`;
+                let monthHTML = "<h4>Month-by-Month Record</h4><div class=\"modal-month-grid\">";
+                MODEL.months.forEach(mo => {
+                    const s = m.monthStatus[mo.key];
+                    let icon = "circle-xmark";
+                    if (s === "paid") icon = "circle-check";
+                    else if (s === "partial") icon = "circle-half-stroke";
+                    else if (s === "na") icon = "minus";
+                    monthHTML +=
+                        '<div class="modal-month-item ' + s + '">' +
+                            '<i class="fa-solid fa-' + icon + '"></i>' + mo.label +
+                        "</div>";
                 });
-                monthHTML += '</div>';
-                document.getElementById('modalMonths').innerHTML = monthHTML;
+                monthHTML += "</div>";
+                document.getElementById("modalMonths").innerHTML = monthHTML;
             }
 
-            document.getElementById('memberModal').classList.add('open');
-            document.body.style.overflow = 'hidden';
+            document.getElementById("memberModal").classList.add("open");
+            document.body.style.overflow = "hidden";
         }
 
         function closeModal() {
-            document.getElementById('memberModal').classList.remove('open');
-            document.body.style.overflow = '';
+            document.getElementById("memberModal").classList.remove("open");
+            document.body.style.overflow = "";
         }
 
-        document.getElementById('memberModal').addEventListener('click', function(e) {
-            if (e.target === this) closeModal();
-        });
+        /* ---------------- ui wiring ---------------- */
 
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeModal();
-        });
+        function wireUi() {
+            document.querySelectorAll("#membersGrid, #individualTrackers").forEach(el => {
+                el.addEventListener("click", e => {
+                    const card = e.target.closest("[data-member]");
+                    if (card) openModal(card.getAttribute("data-member"));
+                });
+            });
 
-        // BACK TO TOP BUTTON
-        const backBtn = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 500) {
-                backBtn.classList.add('show');
-            } else {
-                backBtn.classList.remove('show');
+            document.getElementById("memberModal").addEventListener("click", function (e) {
+                if (e.target === this) closeModal();
+            });
+
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") closeModal();
+            });
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll(".fade-up").forEach(el => observer.observe(el));
+
+            const sections = document.querySelectorAll("section[id]");
+            const navLinks = document.querySelectorAll(".nav-links a");
+            window.addEventListener("scroll", () => {
+                let current = "";
+                sections.forEach(s => {
+                    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+                });
+                navLinks.forEach(l => {
+                    l.classList.remove("active");
+                    if (l.getAttribute("href") === "#" + current) l.classList.add("active");
+                });
+            });
+
+            navLinks.forEach(l => l.addEventListener("click", () => {
+                document.querySelector(".nav-links").classList.remove("open");
+            }));
+
+            const backBtn = document.getElementById("backToTop");
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 500) backBtn.classList.add("show");
+                else backBtn.classList.remove("show");
+            });
+        }
+
+        /* ---------------- boot ---------------- */
+
+        async function boot() {
+            try {
+                const raw = await loadRaw();
+                MODEL = buildModel(
+                    rowsToObjects(parseCSV(raw.membersText)),
+                    rowsToObjects(parseCSV(raw.paymentsText))
+                );
+                renderAll(MODEL);
+                wireUi();
+            } catch (err) {
+                console.error("[GateOfHope] Could not load savings data:", err);
+                const notice = document.getElementById("dataNotice");
+                notice.innerHTML = "<strong>Could not load savings data.</strong> Check that data/members.csv and " +
+                    "data/payments.csv exist, or that the Google Sheet links in CONFIG are correct and published.";
+                notice.style.display = "block";
             }
-        });
+        }
+
+        boot();
     </script>
 </body>
 </html>
